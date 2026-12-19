@@ -1,0 +1,2 @@
+# Optional for the static PNG; no extra package required for core analysis.
+matplotlib>=3.9,<4

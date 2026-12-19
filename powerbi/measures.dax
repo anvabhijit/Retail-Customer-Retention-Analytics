@@ -1,0 +1,68 @@
+// Copy one definition at a time into Modeling > New measure.
+// Snapshot customer attributes are fixed at 2025-09-21.
+
+Total Customers = COUNTROWS(Customers)
+
+Labelled Customers = COUNT(Customers[Churn_Flag])
+
+Inactive Customers =
+COALESCE(CALCULATE(COUNTROWS(Customers), KEEPFILTERS(Customers[Churn_Flag] == 1)), 0)
+
+Inactivity Rate = DIVIDE([Inactive Customers], [Labelled Customers])
+
+Retention Proxy = DIVIDE([Labelled Customers] - [Inactive Customers], [Labelled Customers])
+
+Repeat Customers = SUM(Customers[Repeat_Customer])
+
+Repeat Rate = DIVIDE([Repeat Customers], [Total Customers])
+
+Transactions Count = COUNTROWS(Transactions)
+
+Revenue = SUM(Transactions[Amount])
+
+Average Transaction Amount = AVERAGE(Transactions[Amount])
+
+Mean Purchase Frequency = AVERAGE(Customers[Purchase_Count])
+
+Mean Membership Spend Proxy = AVERAGE(Customers[Membership_Spend_Proxy])
+
+High Value Customers =
+CALCULATE([Total Customers], KEEPFILTERS(Customers[Value_Segment] = "High"))
+
+Known Promotion Transactions =
+CALCULATE([Transactions Count], KEEPFILTERS(Transactions[Promotion_Applied] IN {"Yes", "No"}))
+
+Promoted Transactions =
+COALESCE(CALCULATE([Transactions Count], KEEPFILTERS(Transactions[Promotion_Applied] = "Yes")), 0)
+
+Promotion Rate = DIVIDE([Promoted Transactions], [Known Promotion Transactions])
+
+Mean Amount With Promotion =
+CALCULATE([Average Transaction Amount], KEEPFILTERS(Transactions[Promotion_Applied] = "Yes"))
+
+Mean Amount Without Promotion =
+CALCULATE([Average Transaction Amount], KEEPFILTERS(Transactions[Promotion_Applied] = "No"))
+
+Points Earned = SUM(Customers[Points_Earned])
+
+Points Redeemed = SUM(Customers[Points_Redeemed])
+
+Redemption Rate = DIVIDE([Points Redeemed], [Points Earned])
+
+// Store and store type filters affect Transactions, not the customer dimension.
+// Project the visible transaction customer IDs back explicitly. Visitors may overlap across store types.
+Labelled Store Visitors =
+VAR VisitorIDs = VALUES(Transactions[Customer_ID])
+RETURN CALCULATE([Labelled Customers], KEEPFILTERS(TREATAS(VisitorIDs, Customers[Customer_ID])))
+
+Inactive Store Visitors =
+VAR VisitorIDs = VALUES(Transactions[Customer_ID])
+RETURN CALCULATE([Inactive Customers], KEEPFILTERS(TREATAS(VisitorIDs, Customers[Customer_ID])))
+
+Store Visitor Inactivity Rate = DIVIDE([Inactive Store Visitors], [Labelled Store Visitors])
+
+Store Visitor Retention Proxy =
+DIVIDE([Labelled Store Visitors] - [Inactive Store Visitors], [Labelled Store Visitors])
+
+Active Repeat Category Transactions =
+CALCULATE([Transactions Count], KEEPFILTERS(Customers[Churn_Flag] == 0), KEEPFILTERS(Customers[Repeat_Customer] == 1))

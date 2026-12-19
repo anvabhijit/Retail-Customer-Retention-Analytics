@@ -1,0 +1,51 @@
+Store_ID,Store_Type,Region,Opening_Year
+S001,Supercenter,North,2012
+S002,Neighborhood Market,South,1995
+S003,Sam's Club,East,1992
+S004,Online,West,2015
+S005,Supercenter,Central,2000
+S006,Neighborhood Market,North,1999
+S007,Sam's Club,South,1999
+S008,Online,East,1996
+S009,Supercenter,West,2015
+S010,Neighborhood Market,Central,1995
+S011,Sam's Club,North,2013
+S012,Online,South,2015
+S013,Supercenter,East,2020
+S014,Neighborhood Market,West,2009
+S015,Sam's Club,Central,1994
+S016,Online,North,2010
+S017,Supercenter,South,2005
+S018,Neighborhood Market,East,1993
+S019,Sam's Club,West,1992
+S020,Online,Central,1994
+S021,Supercenter,North,1998
+S022,Neighborhood Market,South,1999
+S023,Sam's Club,East,2008
+S024,Online,West,2011
+S025,Supercenter,Central,1992
+S026,Neighborhood Market,North,2009
+S027,Sam's Club,South,1998
+S028,Online,East,2014
+S029,Supercenter,West,2012
+S030,Neighborhood Market,Central,2014
+S031,Sam's Club,North,2009
+S032,Online,South,2005
+S033,Supercenter,East,1999
+S034,Neighborhood Market,West,2006
+S035,Sam's Club,Central,2010
+S036,Online,North,2000
+S037,Supercenter,South,2017
+S038,Neighborhood Market,East,2019
+S039,Sam's Club,West,1992
+S040,Online,Central,2016
+S041,Supercenter,North,2017
+S042,Neighborhood Market,South,1997
+S043,Sam's Club,East,2014
+S044,Online,West,2005
+S045,Supercenter,Central,2002
+S046,Neighborhood Market,North,2000
+S047,Sam's Club,South,1996
+S048,Online,East,1998
+S049,Supercenter,West,2022
+S050,Neighborhood Market,Central,2016
